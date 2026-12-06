@@ -65,7 +65,7 @@ func TestDepthDial(t *testing.T) {
 }
 
 // DIVE-8984: the owner's note is optional, trimmed, and counted in characters, not
-// bytes (a 500-character Russian note is 1000 bytes). An older control plane sends none.
+// bytes (a 500-character ru note is 1000 bytes). An older control plane sends none.
 func TestOwnerNote(t *testing.T) {
 	for body, want := range map[string]string{
 		`{"run_id":"r1","targets":[{"kind":"ip","value":"203.0.113.7"}],"owner_note":"  I moved SSH to 2222.\nCheck the admin page.  "}`: "I moved SSH to 2222.\nCheck the admin page.",
